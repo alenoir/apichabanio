@@ -2,77 +2,30 @@
  * Cross-Origin Resource Sharing (CORS) Settings
  * (sails.config.cors)
  *
- * CORS is like a more modern version of JSONP-- it allows your server/API
- * to successfully respond to requests from client-side JavaScript code
- * running on some other domain (e.g. google.com)
- * Unlike JSONP, it works with POST, PUT, and DELETE requests
+ * L'origine était `*` sur toutes les routes. Couplé aux blueprints d'écriture
+ * ouverts, cela rendait la suppression et l'injection de fermetures exploitables
+ * depuis le navigateur de n'importe quel visiteur d'un site tiers.
  *
- * For more information on CORS, check out:
- * http://en.wikipedia.org/wiki/Cross-origin_resource_sharing
+ * Les origines autorisées se déclarent maintenant par variable d'environnement,
+ * et seules les méthodes de lecture sont acceptées.
  *
- * Note that any of these settings (besides 'allRoutes') can be changed on a per-route basis
- * by adding a "cors" object to the route configuration:
- *
- * '/get foo': {
- *   controller: 'foo',
- *   action: 'bar',
- *   cors: {
- *     origin: 'http://foobar.com,https://owlhoot.com'
- *   }
- *  }
- *
- *  For more information on this configuration file, see:
- *  http://sailsjs.org/#/documentation/reference/sails.config/sails.config.cors.html
- *
+ * http://sailsjs.org/#/documentation/reference/sails.config/sails.config.cors.html
  */
 
 module.exports.cors = {
 
-  /***************************************************************************
-  *                                                                          *
-  * Allow CORS on all routes by default? If not, you must enable CORS on a   *
-  * per-route basis by either adding a "cors" configuration object to the    *
-  * route config, or setting "cors:true" in the route config to use the      *
-  * default settings below.                                                  *
-  *                                                                          *
-  ***************************************************************************/
-
   allRoutes: true,
 
-  /***************************************************************************
-  *                                                                          *
-  * Which domains which are allowed CORS access? This can be a               *
-  * comma-delimited list of hosts (beginning with http:// or https://) or    *
-  * "*" to allow all domains CORS access.                                    *
-  *                                                                          *
-  ***************************************************************************/
+  /*
+   * Liste d'origines séparées par des virgules, via `CORS_ORIGIN`.
+   * Sans valeur définie, aucune origine tierce n'est autorisée — un appel
+   * même origine continue de fonctionner.
+   */
+  origin: process.env.CORS_ORIGIN || '',
 
-  origin: '*',
+  // Lecture seule : plus de POST, PUT ni DELETE en cross-origin.
+  methods: 'GET, OPTIONS, HEAD',
 
-  /***************************************************************************
-  *                                                                          *
-  * Allow cookies to be shared for CORS requests?                            *
-  *                                                                          *
-  ***************************************************************************/
-
-  // credentials: true,
-
-  /***************************************************************************
-  *                                                                          *
-  * Which methods should be allowed for CORS requests? This is only used in  *
-  * response to preflight requests (see article linked above for more info)  *
-  *                                                                          *
-  ***************************************************************************/
-
-  // methods: 'GET, POST, PUT, DELETE, OPTIONS, HEAD',
-
-  /***************************************************************************
-  *                                                                          *
-  * Which headers should be allowed for CORS requests? This is only used in  *
-  * response to preflight requests.                                          *
-  *                                                                          *
-  ***************************************************************************/
-
-  // headers: 'content-type'
+  headers: 'content-type',
 
 };

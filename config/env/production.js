@@ -16,13 +16,12 @@ module.exports = {
    * Set the default database connection for models in the production        *
    * environment (see config/connections.js and config/models.js )           *
    ***************************************************************************/
-  
-  // connections: {
-  //   mongodbHQ: {
-  //     adapter: 'sails-mongo',
-  //     url: 'mongodb://apichabanio:fvavoe2t@lennon.mongohq.com:10019/app29321820'
-  //   },
-  // },
+
+  /*
+   * Une URI MongoHQ contenant un mot de passe traînait ici en commentaire. Elle
+   * est retirée — mais elle reste lisible dans l'historique Git de ce dépôt
+   * public, donc à considérer comme compromise.
+   */
 
   connections: {
     localMongo: {

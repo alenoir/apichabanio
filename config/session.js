@@ -14,14 +14,12 @@
 
 module.exports.session = {
 
-  /***************************************************************************
-  *                                                                          *
-  * Session secret is automatically generated when your new app is created   *
-  * Replace at your own risk in production-- you will invalidate the cookies *
-  * of your users, forcing them to log in again.                             *
-  *                                                                          *
-  ***************************************************************************/
-  secret: '471d341d2500fd9674935299ad2f7e63',
+  /*
+   * Le secret était écrit en dur ici, dans un dépôt public : il est à considérer
+   * comme compromis et doit être remplacé, pas seulement déplacé. Il se définit
+   * désormais par la variable d'environnement `SESSION_SECRET`.
+   */
+  secret: process.env.SESSION_SECRET,
 
 
   /***************************************************************************
